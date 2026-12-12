@@ -12,18 +12,18 @@ jobs:
 
     - name: Set up MemKernel as a module (M-OUT) with specified name
       run: |
-        curl -LSs "https://raw.githubusercontent.com/aiichi/MemKernel/main/kernel/setup.sh" | bash -s M dogi
+        curl -LSs "https://raw.githubusercontent.com/aiichi/MemKernel/main/kernel/setup.sh" | bash -s M 
 
     - name: Android kernel build
       uses: lemniskett/android-kernel-actions@master
       id: build
       env:
-        NAME: Loganysl
+        NAME: android_kernel_xiaomi_spring
       with:
-        arch: arm64/arm32
-        compiler: compiler_version
-        defconfig: your_defconfig
-        image: Image.gz-dtb
+        arch: arm64
+        compiler: Clang/20
+        defconfig: gki_defconfig
+        image: Image.gz
 
     - name: Upload Kernel and Module
       uses: actions/upload-artifact@v4
