@@ -21,7 +21,7 @@ jobs:
         NAME: android_kernel_xiaomi_spring
       with:
         arch: arm64
-        compiler: clang llvm/17
+        compiler: clang/17
         defconfig: gki_defconfig
         image: Image.gz
 
